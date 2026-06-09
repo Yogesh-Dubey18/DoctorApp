@@ -1,21 +1,5 @@
-/**
- * dummyData.js
- *
- * Day 3 ke liye doctor data ready hai.
- * Abhi use nahi hoga — Day 3 par FlatList mein aayega.
- *
- * 10 doctors, 10 different specialities:
- * 1. Cardiologist
- * 2. Dermatologist
- * 3. General Physician
- * 4. Neurologist
- * 5. Orthopedic
- * 6. Pediatrician
- * 7. Psychiatrist
- * 8. ENT Specialist
- * 9. Gynecologist
- * 10. Dentist
- */
+// src/data/dummyData.js
+// 10 doctors — Day 3 mein HomeScreen aur DoctorProfile mein use hoga
 
 export const dummyDoctors = [
   {
@@ -28,7 +12,7 @@ export const dummyDoctors = [
     fee: 800,
     hospital: 'Apollo Hospital, Pune',
     about:
-      'Dr. Priya Sharma is a senior cardiologist with 12 years of experience in treating heart diseases, hypertension, and cardiac emergencies. She has performed over 500 cardiac procedures.',
+      'Dr. Priya Sharma is a senior cardiologist with 12 years of experience in treating heart diseases, hypertension, and cardiac emergencies. She has performed over 500 cardiac procedures and is known for her patient-first approach.',
     availableToday: true,
     avatar: null,
   },
@@ -42,7 +26,7 @@ export const dummyDoctors = [
     fee: 600,
     hospital: 'Fortis Hospital, Mumbai',
     about:
-      'Dr. Rajesh Mehta specialises in skin disorders, acne treatment, and cosmetic dermatology. He is known for his expertise in treating complex skin conditions.',
+      'Dr. Rajesh Mehta specialises in skin disorders, acne treatment, and cosmetic dermatology. He is known for his expertise in treating complex skin conditions with modern techniques.',
     availableToday: false,
     avatar: null,
   },
@@ -70,7 +54,7 @@ export const dummyDoctors = [
     fee: 1200,
     hospital: 'AIIMS, New Delhi',
     about:
-      "Dr. Anil Kapoor is a renowned neurologist specialising in migraine, epilepsy, stroke management, and Parkinson's disease. He has published over 30 research papers.",
+      "Dr. Anil Kapoor is a renowned neurologist specialising in migraine, epilepsy, stroke management, and Parkinson's disease. He has published over 30 research papers in leading medical journals.",
     availableToday: true,
     avatar: null,
   },

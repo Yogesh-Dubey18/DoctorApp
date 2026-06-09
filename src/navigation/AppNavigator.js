@@ -1,10 +1,5 @@
-/**
- * AppNavigator.js
- *
- * Abhi sirf AuthNavigator wrap karta hai.
- * Day 5+ par jab Bottom Tab Navigator aayega,
- * tab ye file expand hogi.
- */
+// src/navigation/AppNavigator.js
+// Future use — Day 5+ Bottom Tabs yahan aayenge
 
 import React from 'react';
 import AuthNavigator from './AuthNavigator';
