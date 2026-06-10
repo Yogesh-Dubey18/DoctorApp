@@ -1,13 +1,17 @@
 /**
  * src/navigation/AuthNavigator.js
+ * Day 4 — Complete Navigator
  *
- * Day 3 Update: DoctorProfileScreen add kiya
+ * Screens added:
+ * - SlotPickerScreen   (header: Select Slot)
+ * - BookingSummaryScreen (header: Booking Summary)
+ * - BookingConfirmationScreen (no header — full screen)
  *
- * Screens:
- * Splash → Login → Register → Home → DoctorProfile
- *
- * Home pe header nahi hai (headerShown: false)
- * DoctorProfile pe header hai with back button
+ * Full flow:
+ * Splash → Login → Register
+ *       → Home → DoctorProfile → SlotPicker → BookingSummary → BookingConfirmation
+ *                                                                       ↓
+ *                                                                   (reset to Home)
  */
 
 import React from 'react';
@@ -18,6 +22,9 @@ import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
 import HomeScreen from '../screens/home/HomeScreen';
 import DoctorProfileScreen from '../screens/home/DoctorProfileScreen';
+import SlotPickerScreen from '../screens/booking/SlotPickerScreen';
+import BookingSummaryScreen from '../screens/booking/BookingSummaryScreen';
+import BookingConfirmationScreen from '../screens/booking/BookingConfirmationScreen';
 
 const Stack = createStackNavigator();
 
@@ -25,7 +32,7 @@ const AuthNavigator = () => {
   return (
     <Stack.Navigator initialRouteName="Splash">
 
-      {/* Auth Screens */}
+      {/* ===== Auth Screens ===== */}
       <Stack.Screen
         name="Splash"
         component={SplashScreen}
@@ -48,33 +55,53 @@ const AuthNavigator = () => {
         }}
       />
 
-      {/* Home Screen — no header, custom header inside screen */}
+      {/* ===== Main Screens ===== */}
       <Stack.Screen
         name="Home"
         component={HomeScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
+        options={{ headerShown: false, gestureEnabled: false }}
       />
-
-      {/* Doctor Profile — header with back button */}
       <Stack.Screen
         name="DoctorProfile"
         component={DoctorProfileScreen}
         options={{
           headerShown: true,
           title: 'Doctor Profile',
-          headerStyle: {
-            backgroundColor: '#1a4a7a',
-            elevation: 0,
-            shadowOpacity: 0,
-          },
+          headerStyle: { backgroundColor: '#1a4a7a', elevation: 0, shadowOpacity: 0 },
           headerTintColor: '#ffffff',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-            fontSize: 18,
-          },
+          headerTitleStyle: { fontWeight: 'bold', fontSize: 18 },
+        }}
+      />
+
+      {/* ===== Booking Flow Screens ===== */}
+      <Stack.Screen
+        name="SlotPicker"
+        component={SlotPickerScreen}
+        options={{
+          headerShown: true,
+          title: 'Select Slot',
+          headerStyle: { backgroundColor: '#ffffff', elevation: 1, shadowOpacity: 0.1 },
+          headerTintColor: '#1a4a7a',
+          headerTitleStyle: { fontWeight: 'bold', fontSize: 18 },
+        }}
+      />
+      <Stack.Screen
+        name="BookingSummary"
+        component={BookingSummaryScreen}
+        options={{
+          headerShown: true,
+          title: 'Booking Summary',
+          headerStyle: { backgroundColor: '#ffffff', elevation: 1, shadowOpacity: 0.1 },
+          headerTintColor: '#1a4a7a',
+          headerTitleStyle: { fontWeight: 'bold', fontSize: 18 },
+        }}
+      />
+      <Stack.Screen
+        name="BookingConfirmation"
+        component={BookingConfirmationScreen}
+        options={{
+          headerShown: false,    // Full screen — koi header nahi
+          gestureEnabled: false, // Back swipe disable
         }}
       />
 

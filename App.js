@@ -1,10 +1,3 @@
-/**
- * App.js — Expo SDK 53 + Navigation v6
- *
- * GestureHandlerRootView — react-native-gesture-handler ke liye zaroori
- * NavigationContainer — poori app ka navigation wrapper
- */
-
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
